@@ -2,6 +2,8 @@ FROM python:3.10-slim-bullseye
 
 WORKDIR /app
 
+RUN mkdir log
+
 #Install dependencies
 COPY . . 
 
