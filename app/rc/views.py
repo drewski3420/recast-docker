@@ -8,7 +8,7 @@ from django.http import (
     JsonResponse,
     HttpResponsePermanentRedirect,
 )
-from django.db.models import Q
+from django.db.models import Q, Max
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
@@ -515,3 +515,14 @@ def reader(request):
     update_feeds(response)
 
     return response
+
+
+
+def health(request):
+  last_refresh = Source.objects.filter(live=True).aggregate(
+    last_refresh=Max("last_success")
+  )["last_refresh"]
+
+  return JsonResponse({
+    "last_refresh": last_refresh,
+  })

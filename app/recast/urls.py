@@ -15,6 +15,7 @@ from rc.views import (
     feedgarden,
     robots,
     favicon,
+    health,
 )
 
 # Uncomment the next two lines to enable the admin:
@@ -47,4 +48,5 @@ urlpatterns = [
     path("feedgarden/", feedgarden),
     path("robots.txt", robots),
     path("favicon.ico", favicon),
+    path("api/health/", health),
 ]
