@@ -1,6 +1,6 @@
 Django
 requests
-mysqlclient
+#mysqlclient
 beautifulsoup4~=4.12
 django-feed-reader
 django-smartcc~=0.1
