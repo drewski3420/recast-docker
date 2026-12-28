@@ -205,3 +205,6 @@ LOGGING = {
 # Overrides for the bounded public initial-import policy.
 RECAST_DISCOVERY_LIMITS = os.getenv("RECAST_DISCOVERY_LIMITS", {})
 RECAST_AUTO_COMPLETE = os.getenv("RECAST_AUTO_COMPLETE", "true").lower() in ("true", "1", "yes")
+RECAST_DISCOVERY_LIMITS = {
+  "entries": int(os.getenv("RECAST_DISCOVERY_MAX_ENTRIES", 500))
+}
