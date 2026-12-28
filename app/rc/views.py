@@ -103,7 +103,7 @@ def feed(request, key):
         sub.last_sent += advance
         sub.last_sent_date += advance * interval
 
-        if sub.last_sent == sub.source.max_index:
+        if (sub.last_sent == sub.source.max_index) and (settings.RECAST_AUTO_COMPLETE):
             sub.complete = True
 
         last_sent = sub.last_sent
