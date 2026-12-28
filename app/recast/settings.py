@@ -22,7 +22,7 @@ SECURE_HSTS_PRELOAD = False
 
 # Only trust a proxy-provided scheme header when the deployment explicitly opts
 # in and guarantees that the proxy strips values supplied by clients.
-SECURE_PROXY_SSL_HEADER = getattr(server_settings, "SECURE_PROXY_SSL_HEADER", None)
+SECURE_PROXY_SSL_HEADER = os.getenv("SECURE_PROXY_SSL_HEADER", None)
 ADMINS = (
     (os.getenv("ADMIN_NAME",""), os.getenv("ADMIN_EMAIL",""))
 )
@@ -203,4 +203,4 @@ LOGGING = {
 }
 
 # Overrides for the bounded public initial-import policy.
-RECAST_DISCOVERY_LIMITS = getattr(server_settings, "RECAST_DISCOVERY_LIMITS", {})
+RECAST_DISCOVERY_LIMITS = os.getenv("RECAST_DISCOVERY_LIMITS", {})
