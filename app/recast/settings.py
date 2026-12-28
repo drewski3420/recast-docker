@@ -11,6 +11,18 @@ DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true", "yes")
 TEMPLATE_DEBUG = DEBUG
 
 CSRF_TRUSTED_ORIGINS = os.getenv("CSRF_TRUSTED_ORIGINS","").split(",")
+# Production requests must arrive over HTTPS. Development remains available over
+# HTTP by setting DEBUG=True in the environment-specific server_settings module.
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_HSTS_SECONDS = 31_536_000 if not DEBUG else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
+# Only trust a proxy-provided scheme header when the deployment explicitly opts
+# in and guarantees that the proxy strips values supplied by clients.
+SECURE_PROXY_SSL_HEADER = getattr(server_settings, "SECURE_PROXY_SSL_HEADER", None)
 ADMINS = (
     (os.getenv("ADMIN_NAME",""), os.getenv("ADMIN_EMAIL",""))
 )
@@ -107,14 +119,19 @@ TEMPLATE_LOADERS = (
 )
 
 MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "rc.middleware.PreviewMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # 'smart_cache_control.middleware.SmartCacheControlMiddleware',
 ]
+
+# No Recast page has an approved framing origin, including admin and feed tools.
+X_FRAME_OPTIONS = "DENY"
 
 ROOT_URLCONF = "recast.urls"
 
@@ -184,3 +201,6 @@ LOGGING = {
         },
     },
 }
+
+# Overrides for the bounded public initial-import policy.
+RECAST_DISCOVERY_LIMITS = getattr(server_settings, "RECAST_DISCOVERY_LIMITS", {})
